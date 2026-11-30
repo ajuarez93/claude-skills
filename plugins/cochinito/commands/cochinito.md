@@ -1,5 +1,6 @@
 ---
-description: Auditoría de consumo de tokens del proyecto (cochinito). Primero diagnostica y propone; solo cambia algo con tu visto bueno.
+description: Auditoría de consumo de tokens del proyecto (cochinito). Primero diagnostica y propone; solo cambia algo con tu visto bueno. Con el argumento `orquestra`, audita lo que carga un workspace con el MCP de Orquestra.
+argument-hint: "[orquestra]"
 ---
 
 Audit this project's token consumption. **Report first, change later:** run the checks below, show me a short plan of what you would create, change or delete (with before/after line counts where relevant), and wait for my OK before touching anything. Deleting from the global `~/.claude/settings.json` always needs its own explicit confirmation, after showing me the exact list. Before editing any settings file, back it up next to the original.
@@ -38,3 +39,17 @@ Audit this project's token consumption. **Report first, change later:** run the 
    - Check that my global `~/.claude/CLAUDE.md` carries the habits I want applied everywhere, and keep that file short (it loads in every session).
 
 At the end give me a short summary: what you found, what you changed, and what is left for me to decide. If this session was about fixing bugs and there's a pending-issues list, also list what remains unresolved, most blocking first.
+
+## Orquestra mode: `/cochinito:cochinito orquestra`
+
+If the arguments are `orquestra` (`$ARGUMENTS`), skip checks 1-7 and audit what a workspace that works through the [Orquestra](https://orquestra.me) MCP loads in every turn. Same rule: **report and propose only**; change nothing without my OK.
+
+1. **Measure, don't read.** Run the bundled read-only script, which prints compact tables (no transcript content):
+   `python3 "$(find ~/.claude/plugins -path '*cochinito*' -name orquestra-audit.py | head -1)" "$PWD" --sessions 10`
+   (in a clone of the repo: `plugins/cochinito/scripts/orquestra-audit.py`). Never `cat` a transcript: they reach tens of MB.
+2. **CLAUDE.md and memory.** From the first tables: the global CLAUDE.md, the folder's CLAUDE.md and its parents, and the memory index (`MEMORY.md`) load in every turn; sub-repo CLAUDE.md files load only when Claude Code is opened there. For each one over ~250 lines or ~3k tokens, propose concrete cuts (narrative, history, duplicated facts, anything already in Orquestra). A memory index line should be one short hook; long index lines belong in their memory file.
+3. **MCP servers and skills not used here.** Compare what is configured (script) plus the claude.ai connectors and skills listed in this session against the calls per server and skill invocations. Every enabled server adds its tool names and instructions, and every skill adds its description, to every turn. For each one with no calls in this folder, propose disabling it for this project (`/mcp`, `disabledMcpjsonServers`, or turning the connector off) rather than globally. Flag skills that appear twice (by hand and as a plugin) and plugins whose installed version is behind their repo.
+4. **Tools with large outputs.** From the outputs table, for each tool with a high average or maximum, propose the cheaper call: in the Orquestra MCP, `get_task` instead of `list_tasks` when the task is known, `summary`/`fields`/`limit` on `list_*`, `compact: true` on `update_task`, `search` with `types`; for screenshots, `read_page`/`get_page_text` instead of images; for `Read`/`Bash`, ranges and filters. Name the 3 worst first.
+5. **Session length.** From the sessions table (MB, turns, peak context, cost): flag sessions with a peak context near the window or over ~30 MB, and propose leaving state in the Orquestra task (the `relevo` skill from orquestra-skills, or a task comment with status, decisions and next step) and starting fresh with `/clear` + `get_task`, or `/compact` when continuity is needed. Compare with any figures I give you from a previous run.
+
+Close with a table: item | today (size or calls) | proposal | estimated saving per turn. Then ask which proposals to apply.

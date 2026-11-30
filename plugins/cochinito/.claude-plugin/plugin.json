@@ -1,7 +1,7 @@
 {
   "name": "cochinito",
-  "version": "0.2.0",
-  "description": "Auditoría de consumo de tokens del proyecto: modelo, CLAUDE.md, permisos, hábitos de salida y de sesión. Primero propone, no cambia nada sin tu visto bueno. Incluye un hook opcional que trunca salidas enormes de Bash.",
+  "version": "0.3.0",
+  "description": "Auditoría de consumo de tokens del proyecto: modelo, CLAUDE.md, permisos, hábitos de salida y de sesión. Primero propone, no cambia nada sin tu visto bueno. Incluye un hook opcional que trunca salidas enormes de Bash y un modo Orquestra (CLAUDE.md, memoria, MCP y skills sin uso, tools con salidas grandes, largo de sesión).",
   "author": { "name": "Alfonso Juarez", "url": "https://github.com/ajuarez93" },
   "homepage": "https://github.com/ajuarez93/claude-skills",
   "repository": "https://github.com/ajuarez93/claude-skills",
