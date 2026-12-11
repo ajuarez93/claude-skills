@@ -17,6 +17,11 @@
       "name": "artifact-zoom",
       "source": "./plugins/artifact-zoom",
       "description": "Skill que agrega barra de zoom, pan, pantalla completa y tema por tokens CSS a los diagramas Mermaid de un artifact HTML."
+    },
+    {
+      "name": "desplegar",
+      "source": "./plugins/desplegar",
+      "description": "Skill de disciplina de despliegue en cuatro pasos: identificar el mecanismo, worktree limpio, build verificado antes de publicar y lotes multi-repo al final."
     }
   ]
 }

@@ -1,0 +1,10 @@
+{
+  "name": "desplegar",
+  "version": "0.1.0",
+  "description": "Disciplina de despliegue en cuatro pasos, sin importar la plataforma: identificar el mecanismo, construir desde un worktree limpio, verificar el build antes de publicar y desplegar los lotes multi-repo al final.",
+  "author": { "name": "Alfonso Juarez", "url": "https://github.com/ajuarez93" },
+  "homepage": "https://github.com/ajuarez93/claude-skills",
+  "repository": "https://github.com/ajuarez93/claude-skills",
+  "license": "MIT",
+  "keywords": ["deploy", "release", "sam", "npm-publish", "worktree", "guardrails"]
+}
