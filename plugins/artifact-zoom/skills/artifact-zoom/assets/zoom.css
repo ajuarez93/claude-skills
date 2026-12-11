@@ -1,0 +1,43 @@
+  /* ZOOM-BLOCK:CSS start */
+  .flow { max-width: 100%; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px; position: relative; display: flex; flex-direction: column; }
+  .flow .zoombar { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; align-items: center; margin-bottom: 8px; font-size: 12px; color: var(--ink-2); flex: none; }
+  .flow .zoombar .zoomlabel { margin-right: auto; font-variant-numeric: tabular-nums; }
+  .flow .zoombar button { font: 600 13px var(--body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; min-height: 30px; cursor: pointer; }
+  .flow .zoombar button:focus-visible { outline: 2px solid var(--org); outline-offset: 2px; }
+  .flow .canvas { overflow: auto; scrollbar-gutter: stable; max-height: 75vh; max-width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); scrollbar-width: auto; scrollbar-color: var(--ink-2) var(--bg); overscroll-behavior: contain; }
+  .flow .canvas::-webkit-scrollbar { width: 12px; height: 12px; }
+  .flow .canvas::-webkit-scrollbar-track { background: var(--bg); }
+  .flow .canvas::-webkit-scrollbar-thumb { background: var(--ink-2); border-radius: 6px; border: 2px solid var(--bg); }
+  .flow .sizer { position: relative; margin: 0 auto; overflow: hidden; }
+  .flow .inner { transform-origin: 0 0; position: absolute; top: 0; left: 0; }
+  .flow pre.mermaid { margin: 0; padding: 0; background: none; border: 0; font-family: var(--body); }
+  .flow svg, .flow svg foreignObject div, .flow svg foreignObject span { font-family: var(--body); }
+  .flow svg { max-width: none !important; display: block; height: auto; }
+  .flow.full { position: fixed; inset: 0; z-index: 50; border-radius: 0; border: 0; padding: 16px; padding-top: calc(16px + env(safe-area-inset-top, 0px)); padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); background: var(--bg); }
+  .flow.full .canvas { flex: 1 1 auto; min-height: 0; max-height: none; }
+  /* Colores del diagrama desde los tokens del artifact (siguen el tema sin re-render) */
+  .flow svg .node rect, .flow svg .node polygon, .flow svg .node circle, .flow svg .node ellipse, .flow svg .node path { fill: var(--bg) !important; stroke: var(--org) !important; }
+  .flow svg .cluster rect { fill: var(--surface) !important; stroke: var(--line) !important; }
+  .flow svg .edgePath path, .flow svg path.flowchart-link, .flow svg .messageLine0, .flow svg .messageLine1 { stroke: var(--ink-2) !important; }
+  .flow svg marker path, .flow svg .arrowheadPath { fill: var(--ink-2) !important; stroke: var(--ink-2) !important; }
+  .flow svg .edgeLabel, .flow svg .edgeLabel rect, .flow svg .labelBkg { background-color: var(--surface) !important; fill: var(--surface) !important; }
+  .flow svg .nodeLabel, .flow svg .edgeLabel, .flow svg .label, .flow svg .label div, .flow svg .label span, .flow svg .nodeLabel p, .flow svg .edgeLabel p { color: var(--ink) !important; }
+  .flow svg text, .flow svg .label text { fill: var(--ink) !important; }
+  .flow svg .actor { fill: var(--bg) !important; stroke: var(--org) !important; }
+  .flow svg .actor-line { stroke: var(--line) !important; }
+  .flow svg .note { fill: var(--run-bg) !important; stroke: var(--gold) !important; }
+  .flow svg .noteText, .flow svg .noteText tspan { fill: var(--run-fg) !important; }
+  .flow svg .loopLine { stroke: var(--ink-2) !important; }
+  .flow svg .activation0, .flow svg .activation1, .flow svg .activation2 { fill: var(--plan-bg) !important; stroke: var(--org) !important; }
+  .flow svg .node.high rect, .flow svg .node.high polygon, .flow svg .node.high path, .flow svg .node.high circle, .flow svg .node.high ellipse { fill: var(--bug-bg) !important; stroke: var(--bug-fg) !important; }
+  .flow svg .node.mid rect, .flow svg .node.mid polygon, .flow svg .node.mid path, .flow svg .node.mid circle, .flow svg .node.mid ellipse { fill: var(--run-bg) !important; stroke: var(--run-fg) !important; }
+  .flow svg .node.high .nodeLabel, .flow svg .node.high .label, .flow svg .node.high .label div, .flow svg .node.high .label span, .flow svg .node.high p, .flow svg .node.high text { color: var(--bug-fg) !important; fill: var(--bug-fg) !important; }
+  .flow svg .node.mid .nodeLabel, .flow svg .node.mid .label, .flow svg .node.mid .label div, .flow svg .node.mid .label span, .flow svg .node.mid p, .flow svg .node.mid text { color: var(--run-fg) !important; fill: var(--run-fg) !important; }
+  /* Tablas: encabezado en una línea y pista de desplazamiento */
+  th { white-space: nowrap; }
+  .tablewrap { max-width: 100%; background-color: var(--surface);
+    background-image: linear-gradient(to right, var(--surface) 30%, rgba(0,0,0,0)), linear-gradient(to left, var(--surface) 30%, rgba(0,0,0,0)), linear-gradient(to right, rgba(0,0,0,.25), rgba(0,0,0,0)), linear-gradient(to left, rgba(0,0,0,.25), rgba(0,0,0,0));
+    background-position: left center, right center, left center, right center; background-repeat: no-repeat; background-size: 40px 100%, 40px 100%, 14px 100%, 14px 100%;
+    background-attachment: local, local, scroll, scroll; }
+  .scrollhint { font-size: 12px; color: var(--ink-2); margin: 4px 2px 0; text-align: right; }
+  /* ZOOM-BLOCK:CSS end */

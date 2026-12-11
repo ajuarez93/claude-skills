@@ -1,0 +1,10 @@
+{
+  "name": "artifact-zoom",
+  "version": "0.1.0",
+  "description": "Bloque listo para pegar en artifacts HTML: barra de zoom, pan con arrastre, pantalla completa y tema Mermaid tomado de los tokens CSS del artifact.",
+  "author": { "name": "Alfonso Juarez", "url": "https://github.com/ajuarez93" },
+  "homepage": "https://github.com/ajuarez93/claude-skills",
+  "repository": "https://github.com/ajuarez93/claude-skills",
+  "license": "MIT",
+  "keywords": ["artifacts", "mermaid", "zoom", "diagrams", "html"]
+}
