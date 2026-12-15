@@ -1,7 +1,10 @@
 {
   "name": "claude-skills",
   "description": "Skills y comandos de Claude Code hechos y usados en proyectos reales.",
-  "owner": { "name": "Alfonso Juarez", "url": "https://github.com/ajuarez93" },
+  "owner": {
+    "name": "Alfonso Juarez",
+    "url": "https://github.com/ajuarez93"
+  },
   "plugins": [
     {
       "name": "bisturi",
@@ -22,6 +25,11 @@
       "name": "desplegar",
       "source": "./plugins/desplegar",
       "description": "Skill de disciplina de despliegue en cuatro pasos: identificar el mecanismo, worktree limpio, build verificado antes de publicar y lotes multi-repo al final."
+    },
+    {
+      "name": "publicar",
+      "source": "./plugins/publicar",
+      "description": "Skill que sube un build a TestFlight o a Google Play por comando y lo registra en la tarea de Orquestra (requiere el MCP de Orquestra)."
     }
   ]
 }

@@ -14,6 +14,7 @@ This repo is a **plugin marketplace**: each tool is its own plugin, so you insta
 | [cochinito](plugins/cochinito/) | *(the piggy bank; formerly `ahorra-tokens`)* A command that audits a project's token consumption: default model and effort, CLAUDE.md existence/size/freshness, global vs. project permission hygiene, command-output habits and session habits. **Reports and proposes first; changes nothing without your OK**, and deleting from global settings needs its own confirmation. Ships an optional hook, `token-filter.py`, that truncates huge Bash output (keeps the first 120 and last 60 lines; fail-open). The hook is **not** registered automatically. With the `orquestra` argument (`/cochinito:cochinito orquestra`) it audits what an [Orquestra](https://orquestra.me) workspace loads every turn: CLAUDE.md and memory sizes, MCP servers and skills unused in that folder, tools with large outputs and session length, using the read-only `scripts/orquestra-audit.py`. |
 | [artifact-zoom](plugins/artifact-zoom/) | A skill with a ready-to-paste CSS + JS block for HTML artifacts that contain big Mermaid diagrams: zoom bar (− / + / reset), scroll pan, full screen and a Mermaid theme taken from the artifact's CSS tokens, so it follows light and dark themes. The block is pasted inline (the artifact viewer loads no external files) and keeps `ZOOM-BLOCK` markers so it can be updated later. Skips pages with no diagram. |
 | [desplegar](plugins/desplegar/) | *(to deploy)* A skill with a four-step deploy discipline that works on any platform: identify the repo's deploy mechanism (SAM, Amplify, npm, Docker, TestFlight, Play), build from a clean `git worktree` of the exact commit, verify the build (exit code **and** the artifact) before publishing, and in multi-repo batches validate everything locally and deploy at the end in dependency order. Asks for confirmation before production unless the project's rules say otherwise. |
+| [publicar](plugins/publicar/) | *(to publish)* A skill that uploads a build to TestFlight (`/publicar ios [scheme]`) or Google Play (`/publicar android [track]`) from the app repo: tests, build-number bump, archive and export, upload with the App Store Connect key or a Play service account (`scripts/play_upload.py` included), then records it in the Orquestra task with `mark_deployed`. Never prints secrets. Requires the Orquestra MCP. |
 
 Skills that work with [Orquestra](https://orquestra.me) live in their own repo: [orquestra-skills](https://github.com/ajuarez93/orquestra-skills).
 
@@ -24,6 +25,7 @@ claude plugin marketplace add ajuarez93/claude-skills
 claude plugin install bisturi@claude-skills
 claude plugin install cochinito@claude-skills
 claude plugin install desplegar@claude-skills
+claude plugin install publicar@claude-skills
 ```
 
 Or inside a session: `/plugin marketplace add ajuarez93/claude-skills`, then `/plugin install bisturi@claude-skills`.

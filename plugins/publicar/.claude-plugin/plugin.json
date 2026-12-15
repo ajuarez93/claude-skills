@@ -1,0 +1,20 @@
+{
+  "name": "publicar",
+  "version": "0.1.0",
+  "description": "Sube un build a TestFlight (iOS) o a Google Play (Android) por comando desde el repo de la app y lo registra en la tarea de Orquestra. Incluye el script de subida a Play con cuenta de servicio.",
+  "author": {
+    "name": "Alfonso Juarez",
+    "url": "https://github.com/ajuarez93"
+  },
+  "homepage": "https://github.com/ajuarez93/claude-skills",
+  "repository": "https://github.com/ajuarez93/claude-skills",
+  "license": "MIT",
+  "keywords": [
+    "testflight",
+    "google-play",
+    "ios",
+    "android",
+    "release",
+    "orquestra"
+  ]
+}
